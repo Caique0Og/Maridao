@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Maridão - Sistema de Cadastro</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .page-header {
+            text-align: center;
+            padding: 30px 20px;
+            margin-bottom: 30px;
+            background: linear-gradient(144deg, lightgreen, #020a7d, #101983b4);
+            background-size: 200%;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            animation: gradientShift 5s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .page-header h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(233deg, #ffffff, #ffffff, lightgreen);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+        
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .form-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #0e156f;
+            font-weight: 700;
+        }
+
+        .tipo-cadastro {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tipo-cadastro::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, lightgreen, #1c2496);
+            animation: slideDown 2s infinite;
+        }
+
+        @keyframes slideDown {
+            0%, 100% { transform: translateY(-100%); }
+            50% { transform: translateY(100%); }
+        }
+
+        .tipo-cadastro-header {
+            margin-bottom: 20px;
+        }
+
+        .tipo-cadastro-header h3 {
+            color: #0e156f;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .tipo-cadastro-header p {
+            color: #666;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .toggle-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            max-width: 200px;
+            padding: 15px 20px;
+            border: 3px solid transparent;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            background: white;
+            color: #666;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .toggle-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .toggle-btn:hover::before {
+            left: 100%;
+        }
+
+        .toggle-btn .icon {
+            font-size: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-btn:hover .icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .toggle-btn.active {
+            background: linear-gradient(135deg, lightgreen 0%, #1c2496 100%);
+            color: white;
+            border-color: #1c2496;
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(28, 36, 150, 0.4);
+        }
+
+        .toggle-btn.active .icon {
+            animation: bounce 0.6s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .toggle-btn:hover:not(.active) {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            border-color: lightgreen;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #0e156f;
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .form-control:focus {
+            border-color: lightgreen;
+            box-shadow: 0 0 0 4px rgba(144, 238, 144, 0.2);
+            outline: none;
+        }
+
+        .form-control.error {
+            border-color: #ff6b6b;
+            animation: shake 0.3s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .error-message {
+            color: #ff6b6b;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .btn-submit {
+            background: linear-gradient(144deg, lightgreen, #020a7d, #101983b4);
+            background-size: 200%;
+            color: white;
+            border: none;
+            padding: 16px 30px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 20px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-submit:active {
+            transform: translateY(-1px);
+        }
+
+        .toggle-form {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .toggle-form a {
+            color: #1c2496;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .toggle-form a:hover {
+            color: #020a7d;
+            text-decoration: underline;
+        }
+
+        .success-message {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            color: #155724;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 5px solid #28a745;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .cadastros-salvos {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            display: none;
+        }
+
+        .cadastros-salvos.show {
+            display: block;
+        }
+
+        .cadastros-salvos h3 {
+            color: #0e156f;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .cadastro-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #1c2496;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .cadastro-item strong {
+            color: #0e156f;
+        }
+
+        @media screen and (max-width: 768px) {
+            .container {
+                padding: 25px;
+                margin: 10px;
+            }
+            
+            .form-title {
+                font-size: 1.6rem;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .form-control {
+                padding: 12px 14px;
+            }
+
+            .btn-submit {
+                padding: 14px 25px;
+                font-size: 1rem;
+            }
+
+            .toggle-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .toggle-btn {
+                max-width: 100%;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-header">
+        <h1>🔧 Maridão</h1>
+    </div>
+
+    <main>
+        <div class="container">
+            <div class="success-message" id="successMessage">
+                <strong>✓ Sucesso!</strong> Cadastro realizado com sucesso!
+            </div>
+
+            <h2 class="form-title" id="formTitulo">Cadastro de Usuário</h2>
+
+            <div class="tipo-cadastro">
+                <div class="tipo-cadastro-header">
+                    <h3>Escolha o Tipo de Cadastro</h3>
+                    <p>Selecione a opção que melhor descreve você</p>
+                </div>
+
+                <div class="toggle-buttons">
+                    <button
+                        type="button"
+                        class="toggle-btn active"
+                        id="btnUsuario"
+                        data-tipo="usuario"
+                    >
+                        <span class="icon">👤</span>
+                        <span>Usuário</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="toggle-btn"
+                        id="btnPrestador"
+                        data-tipo="prestador"
+                    >
+                        <span class="icon">🔨</span>
+                        <span>Prestador</span>
+                    </button>
+                </div>
+
+                <input type="hidden" id="tipoCadastro" value="usuario" />
+            </div>
+
+            <form id="inscricao-form" novalidate>
+                <div class="form-group">
+                    <label for="nome">Nome Completo *</label>
+                    <input
+                        type="text"
+                        id="nome"
+                        name="nome"
+                        class="form-control"
+                        required
+                    />
+                    <span class="error-message" id="nome-error"
+                        >Por favor, insira seu nome completo</span
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E-mail *</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        class="form-control"
+                        required
+                    />
+                    <span class="error-message" id="email-error"
+                        >Por favor, insira um e-mail válido</span
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="senha">Senha *</label>
+                    <input
+                        type="password"
+                        id="senha"
+                        name="senha"
+                        class="form-control"
+                        required
+                    />
+                    <span class="error-message" id="senha-error"
+                        >A senha deve ter pelo menos 6 caracteres</span
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="cpf">CPF *</label>
+                    <input
+                        type="text"
+                        id="cpf"
+                        name="cpf"
+                        class="form-control"
+                        maxlength="14"
+                        required
+                    />
+                    <span class="error-message" id="cpf-error">CPF inválido</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="celular">Celular *</label>
+                    <input
+                        type="tel"
+                        id="celular"
+                        name="celular"
+                        class="form-control"
+                        maxlength="15"
+                        required
+                    />
+                    <span class="error-message" id="celular-error"
+                        >Por favor, insira um celular válido</span
+                    >
+                </div>
+
+                <button type="submit" class="btn-submit" id="btnSubmit">
+                    Cadastrar como Usuário
+                </button>
+            </form>
+
+            <div class="toggle-form">
+                <p>
+                    Já tem uma conta?
+                    <a href="#" id="loginLink">Faça login</a>
+                </p>
+            </div>
+
+            <div class="cadastros-salvos" id="cadastrosSalvos">
+                <h3>📋 Cadastros Realizados</h3>
+                <div id="listaCadastros"></div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Armazenamento em memória + localStorage
+        const database = {
+            usuarios: JSON.parse(localStorage.getItem('usuarios')) || [],
+            prestadores: JSON.parse(localStorage.getItem('prestadores')) || [],
+        };
+
+        // Elementos do DOM
+        const form = document.getElementById('inscricao-form');
+        const tipoCadastroInput = document.getElementById('tipoCadastro');
+        const btnUsuario = document.getElementById('btnUsuario');
+        const btnPrestador = document.getElementById('btnPrestador');
+        const formTitulo = document.getElementById('formTitulo');
+        const btnSubmit = document.getElementById('btnSubmit');
+        const successMessage = document.getElementById('successMessage');
+        const cadastrosSalvos = document.getElementById('cadastrosSalvos');
+        const listaCadastros = document.getElementById('listaCadastros');
+
+        // Atualiza a interface baseada no tipo de cadastro
+        function atualizarInterface() {
+            const tipo = tipoCadastroInput.value;
+
+            if (tipo === 'usuario') {
+                btnUsuario.classList.add('active');
+                btnPrestador.classList.remove('active');
+                formTitulo.textContent = '👤 Cadastro de Usuário';
+                btnSubmit.textContent = 'Cadastrar como Usuário';
+            } else {
+                btnPrestador.classList.add('active');
+                btnUsuario.classList.remove('active');
+                formTitulo.textContent = '🔨 Cadastro de Prestador';
+                btnSubmit.textContent = 'Cadastrar como Prestador';
+            }
+        }
+
+        // Alterna o tipo de cadastro
+        function alternarTipo(tipo) {
+            tipoCadastroInput.value = tipo;
+            atualizarInterface();
+        }
+
+        // Formatação do CPF
+        function formatarCPF(valor) {
+            let cpf = valor.replace(/\D/g, '');
+
+            if (cpf.length > 11) {
+                cpf = cpf.slice(0, 11);
+            }
+
+            if (cpf.length > 9) {
+                cpf = cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
+            } else if (cpf.length > 6) {
+                cpf = cpf.replace(/(\d{3})(\d{3})(\d{3})/, '$1.$2.$3');
+            } else if (cpf.length > 3) {
+                cpf = cpf.replace(/(\d{3})(\d{3})/, '$1.$2');
+            }
+
+            return cpf;
+        }
+
+        // Formatação do Celular
+        function formatarCelular(valor) {
+            let celular = valor.replace(/\D/g, '');
+
+            if (celular.length > 11) {
+                celular = celular.slice(0, 11);
+            }
+
+            if (celular.length > 10) {
+                celular = celular.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
+            } else if (celular.length > 6) {
+                celular = celular.replace(/(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3');
+            } else if (celular.length > 2) {
+                celular = celular.replace(/(\d{2})(\d{0,5})/, '($1) $2');
+            }
+
+            return celular;
+        }
+
+        // Validação de CPF
+        function validarCPF(cpf) {
+            cpf = cpf.replace(/\D/g, '');
+
+            if (cpf.length !== 11 || /^(\d)\1{10}$/.test(cpf)) {
+                return false;
+            }
+
+            let soma = 0;
+            let resto;
+
+            for (let i = 1; i <= 9; i++) {
+                soma += parseInt(cpf.substring(i - 1, i)) * (11 - i);
+            }
+
+            resto = (soma * 10) % 11;
+            if (resto === 10 || resto === 11) resto = 0;
+            if (resto !== parseInt(cpf.substring(9, 10))) return false;
+
+            soma = 0;
+            for (let i = 1; i <= 10; i++) {
+                soma += parseInt(cpf.substring(i - 1, i)) * (12 - i);
+            }
+
+            resto = (soma * 10) % 11;
+            if (resto === 10 || resto === 11) resto = 0;
+            if (resto !== parseInt(cpf.substring(10, 11))) return false;
+
+            return true;
+        }
+
+        // Validação de Email
+        function validarEmail(email) {
+            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return regex.test(email);
+        }
+
+        // Mostra erro no campo
+        function mostrarErro(campo, mensagem) {
+            const input = document.getElementById(campo);
+            const errorMsg = document.getElementById(`${campo}-error`);
+
+            input.classList.add('error');
+            errorMsg.textContent = mensagem;
+            errorMsg.classList.add('show');
+        }
+
+        // Remove erro do campo
+        function removerErro(campo) {
+            const input = document.getElementById(campo);
+            const errorMsg = document.getElementById(`${campo}-error`);
+
+            input.classList.remove('error');
+            errorMsg.classList.remove('show');
+        }
+
+        // Validação completa do formulário
+        function validarFormulario() {
+            let valido = true;
+
+            ['nome', 'email', 'senha', 'cpf', 'celular'].forEach((campo) =>
+                removerErro(campo)
+            );
+
+            const nome = document.getElementById('nome').value.trim();
+            if (nome.length < 3) {
+                mostrarErro('nome', 'Nome deve ter pelo menos 3 caracteres');
+                valido = false;
+            }
+
+            const email = document.getElementById('email').value.trim();
+            if (!validarEmail(email)) {
+                mostrarErro('email', 'Por favor, insira um e-mail válido');
+                valido = false;
+            }
+
+            const senha = document.getElementById('senha').value;
+            if (senha.length < 6) {
+                mostrarErro('senha', 'A senha deve ter pelo menos 6 caracteres');
+                valido = false;
+            }
+
+            const cpf = document.getElementById('cpf').value;
+            if (!validarCPF(cpf)) {
+                mostrarErro('cpf', 'CPF inválido');
+                valido = false;
+            }
+
+            const celular = document.getElementById('celular').value.replace(/\D/g, '');
+            if (celular.length < 10) {
+                mostrarErro('celular', 'Celular deve ter pelo menos 10 dígitos');
+                valido = false;
+            }
+
+            return valido;
+        }
+
+        // Exibe cadastros salvos
+        function exibirCadastros() {
+            const totalUsuarios = database.usuarios.length;
+            const totalPrestadores = database.prestadores.length;
+            const total = totalUsuarios + totalPrestadores;
+
+            if (total === 0) {
+                cadastrosSalvos.classList.remove('show');
+                return;
+            }
+
+            cadastrosSalvos.classList.add('show');
+            listaCadastros.innerHTML = '';
+
+            database.usuarios.forEach((user) => {
+                const item = document.createElement('div');
+                item.className = 'cadastro-item';
+                item.innerHTML = `
+                    <strong>👤 Usuário:</strong> ${user.nome}<br>
+                    <strong>📧 Email:</strong> ${user.email}<br>
+                    <strong>📱 Celular:</strong> ${user.celular}
+                `;
+                listaCadastros.appendChild(item);
+            });
+
+            database.prestadores.forEach((prest) => {
+                const item = document.createElement('div');
+                item.className = 'cadastro-item';
+                item.innerHTML = `
+                    <strong>🔨 Prestador:</strong> ${prest.nome}<br>
+                    <strong>📧 Email:</strong> ${prest.email}<br>
+                    <strong>📱 Celular:</strong> ${prest.celular}
+                `;
+                listaCadastros.appendChild(item);
+            });
+        }
+
+        // Manipulação do envio do formulário
+        function handleSubmit(e) {
+            e.preventDefault();
+
+            if (!validarFormulario()) {
+                return;
+            }
+
+            const dados = {
+                id: Date.now(),
+                nome: document.getElementById('nome').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                senha: document.getElementById('senha').value,
+                cpf: document.getElementById('cpf').value,
+                celular: document.getElementById('celular').value,
+                tipo: tipoCadastroInput.value,
+                dataCadastro: new Date().toLocaleString('pt-BR'),
+            };
+
+            if (dados.tipo === 'usuario') {
+                database.usuarios.push(dados);
+                localStorage.setItem('usuarios', JSON.stringify(database.usuarios));
+                console.log('✅ Usuário cadastrado:', dados);
+            } else {
+                database.prestadores.push(dados);
+                localStorage.setItem('prestadores', JSON.stringify(database.prestadores));
+                console.log('✅ Prestador cadastrado:', dados);
+            }
+
+            successMessage.classList.add('show');
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 4000);
+
+            form.reset();
+            exibirCadastros();
+
+            console.log('📊 Total de usuários:', database.usuarios.length);
+            console.log('📊 Total de prestadores:', database.prestadores.length);
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function () {
+            atualizarInterface();
+            exibirCadastros();
+
+            btnUsuario.addEventListener('click', () => alternarTipo('usuario'));
+            btnPrestador.addEventListener('click', () => alternarTipo('prestador'));
+
+            document.getElementById('cpf').addEventListener('input', function (e) {
+                e.target.value = formatarCPF(e.target.value);
+            });
+
+            document.getElementById('celular').addEventListener('input', function (e) {
+                e.target.value = formatarCelular(e.target.value);
+            });
+
+            form.addEventListener('submit', handleSubmit);
+
+            document.getElementById('loginLink').addEventListener('click', function (e) {
+                e.preventDefault();
+                window.location.href = 'login.html';
+            });
+        });
+    </script>
+</body>
+</html>

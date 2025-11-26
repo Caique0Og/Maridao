@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Links-------------------------------------------------------------------->
+
+    <link rel="stylesheet" href="css/style.css">      <!-- css -->
+    <link rel="stylesheet" href="components/recomendacoes-servicos/Recomendacoes.css"> <!-- css -->
+    <link rel="stylesheet" href="components/menu/subMenu.css">      <!-- css -->
+    <link rel="stylesheet" href="components/dashboard/maisPedidos.css">      <!-- css -->
+    <link rel="stylesheet" href="components/dashboard/formasPagamento.css">      <!-- css -->
+    <link rel="stylesheet" href="components/historico-pedidos/historicoPedidos.css">      <!-- css -->
+    <link rel="stylesheet" href="components/pgInicial/pgInicial.css">
+    <link rel="stylesheet" href="components/dashboard/1maisPedidos.css"> 
+
+    <link rel="preconnect" href="https://fonts.googleapis.com"><!-- font montserrat -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><!-- font montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet"><!-- font montserrat -->
+
+    <!-- Links-------------------------------------------------------------------->
+
+    <title>Maridão de Aluguel</title>
+    
+    <style>
+        /* Estilo para a tela inicial */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            cursor: pointer;
+            transition: opacity 0.5s ease;
+        }
+
+        #loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #loader img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+
+        /* Ocultar o conteúdo principal inicialmente */
+        #mainContent {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        #mainContent.visible {
+            opacity: 1;
+        }
+
+        /* Adicionar um indicador visual de que é clicável */
+        #loader::after {
+            content: 'Clique para continuar';
+            position: absolute;
+            bottom: 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            color: #666;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.5;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Tela Inicial (Loader) -->
+    <div id="loader" class="loader">
+        <img src="img/Imagem do WhatsApp de 2025-05-10 + (s) 20.42.12_b93a0efa.jpg" alt="Maridão de Aluguel">
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <div id="mainContent">
+        <app-menu></app-menu>
+
+        <main>
+            <app-dashboard-public></app-dashboard-public>
+            <app-historico-pedidos></app-historico-pedidos>
+            <app-recomendacoes-servicos></app-recomendacoes-servicos>
+            <app-pgInicial></app-pgInicial>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Função para remover a tela inicial no primeiro clique
+        document.addEventListener('DOMContentLoaded', function() {
+            const loader = document.getElementById('loader');
+            const mainContent = document.getElementById('mainContent');
+            
+            loader.addEventListener('click', function() {
+                // Adiciona classe para fade out
+                loader.classList.add('hidden');
+                
+                // Mostra o conteúdo principal
+                setTimeout(function() {
+                    mainContent.classList.add('visible');
+                }, 100);
+                
+                // Remove o loader do DOM após a transição
+                setTimeout(function() {
+                    loader.style.display = 'none';
+                }, 500);
+            });
+        });
+    </script>
+
+    <script src="components/dashboard/Dashboard.js"></script>
+    <script src="components/menu/Menu.js"></script>
+    <script src="components/historico-pedidos/HistoricoPedidos.js"></script>
+    <script src="components/recomendacoes-servicos/Recomendacoes.js"></script>
+    <script src="components/pgInicial/pgInicial.js"></script>
+</body>
+</html>
